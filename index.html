@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VS Code Test Page</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 40px; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; max-width: 600px; }
+    button { padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+    #time { font-weight: 600; margin-top: 10px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>VS Code HTML Test ✔️</h1>
+    <p>This page verifies HTML, CSS, and JavaScript are working in your editor / browser.</p>
+
+    <button id="helloBtn">Click me</button>
+    <span id="time">Current time will appear here</span>
+
+    <hr/>
+    <p>Edit this file in <strong>VS Code</strong>, save, and refresh the browser (or use Live Server) to see changes instantly.</p>
+  </div>
+
+  <script>
+    const btn = document.getElementById('helloBtn');
+    const timeSpan = document.getElementById('time');
+
+    btn.addEventListener('click', () => {
+      alert('Hello from VS Code test page!');
+      console.log('Button clicked — check DevTools Console.');
+      timeSpan.textContent = 'Last clicked at: ' + new Date().toLocaleTimeString();
+    });
+
+    // show load time in console (helps verify JS runs)
+    console.log('Test page loaded at', new Date().toLocaleTimeString());
+  </script>
+</body>
+</html>
